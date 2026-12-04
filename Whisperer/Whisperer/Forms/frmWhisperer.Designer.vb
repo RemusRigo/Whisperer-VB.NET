@@ -1,0 +1,82 @@
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+Partial Class frmWhisperer
+   Inherits System.Windows.Forms.Form
+
+   'Form overrides dispose to clean up the component list.
+   <System.Diagnostics.DebuggerNonUserCode()>
+   Protected Overrides Sub Dispose(disposing As Boolean)
+      Try
+         If disposing AndAlso components IsNot Nothing Then
+            components.Dispose()
+         End If
+      Finally
+         MyBase.Dispose(disposing)
+      End Try
+   End Sub
+
+   'Required by the Windows Form Designer
+   Private components As System.ComponentModel.IContainer
+
+   'NOTE: The following procedure is required by the Windows Form Designer
+   'It can be modified using the Windows Form Designer.
+   'Do not modify it using the code editor.
+   <System.Diagnostics.DebuggerStepThrough()>
+   Private Sub InitializeComponent()
+      splitContainer = New SplitContainer()
+      tvItems = New TreeView()
+      txtBoxSearch = New TextBox()
+      CType(splitContainer, ComponentModel.ISupportInitialize).BeginInit()
+      splitContainer.Panel1.SuspendLayout()
+      splitContainer.SuspendLayout()
+      SuspendLayout()
+      '
+      ' splitContainer
+      '
+      splitContainer.Dock = DockStyle.Fill
+      splitContainer.Location = New Point(0, 0)
+      splitContainer.Name = "splitContainer"
+      '
+      ' splitContainer.Panel1
+      '
+      splitContainer.Panel1.Controls.Add(tvItems)
+      splitContainer.Panel1.Controls.Add(txtBoxSearch)
+      splitContainer.Size = New Size(800, 450)
+      splitContainer.SplitterDistance = 235
+      splitContainer.TabIndex = 0
+      '
+      ' tvItems
+      '
+      tvItems.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+      tvItems.Location = New Point(3, 29)
+      tvItems.Name = "tvItems"
+      tvItems.Size = New Size(229, 333)
+      tvItems.TabIndex = 1
+      '
+      ' txtBoxSearch
+      '
+      txtBoxSearch.Location = New Point(3, 3)
+      txtBoxSearch.Name = "txtBoxSearch"
+      txtBoxSearch.Size = New Size(229, 23)
+      txtBoxSearch.TabIndex = 0
+      '
+      ' frmWhisperer
+      '
+      AutoScaleDimensions = New SizeF(7F, 15F)
+      AutoScaleMode = AutoScaleMode.Font
+      ClientSize = New Size(800, 450)
+      Controls.Add(splitContainer)
+      Name = "frmWhisperer"
+      StartPosition = FormStartPosition.CenterScreen
+      Text = "Whisperer"
+      splitContainer.Panel1.ResumeLayout(False)
+      splitContainer.Panel1.PerformLayout()
+      CType(splitContainer, ComponentModel.ISupportInitialize).EndInit()
+      splitContainer.ResumeLayout(False)
+      ResumeLayout(False)
+   End Sub
+
+   Friend WithEvents splitContainer As SplitContainer
+   Friend WithEvents tvItems As TreeView
+   Friend WithEvents txtBoxSearch As TextBox
+
+End Class

@@ -34,16 +34,21 @@ See the [User's Guide](UsersGuide.md) for downloads, runtimes, installation and 
 
 ## Statistics
 
-![VB.NET](https://img.shields.io/badge/Language-VB.NET-blue)
+![Lang](https://img.shields.io/badge/Language-VB.NET-blue)
+<br>
 ![API](https://img.shields.io/badge/API-Registry-lightblue)
-![VS](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
+<br>
+![IDE](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
 <br>
 ![status](https://img.shields.io/badge/status-in%20progress-orange) 
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/RemusRigo/Whisperer-VB.NET/total)
+<br>
+![Downloads](https://img.shields.io/github/downloads/RemusRigo/Whisperer-VB.NET/total)
 
 
 
 ## Roadmap
+
+* 2026-12-03: Project started from scratch (new ideas/logic/split into more projects)
 
 * 2026-02-27: Add: Calculate execution time for actions
 * 2026-02-19: Add: Windows AI: remove AI features from Notepad/Paint/Edge
