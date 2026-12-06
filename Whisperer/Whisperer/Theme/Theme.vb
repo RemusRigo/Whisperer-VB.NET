@@ -481,27 +481,4 @@ Friend Class ListViewHeaderHook
 
 End Class
 
-'==================================================================================================
-' Glyphs: Segoe Fluent Icons / Segoe MDL2 Assets code points
-'    (a class, not a module, so names like Color / Close don't clash with System.Drawing.Color etc.)
-'==================================================================================================
-Public NotInheritable Class Glyphs
-   Public Const Home As String = ChrW(&HE80F)
-   Public Const Search As String = ChrW(&HE721)
-   Public Const Close As String = ChrW(&HE711)
-   Public Const Back As String = ChrW(&HE72B)
-   Public Const Refresh As String = ChrW(&HE72C)
-   Public Const ChevronRight As String = ChrW(&HE76C)
-   Public Const ChevronDown As String = ChrW(&HE70D)
-   Public Const Page As String = ChrW(&HE7C3)
-   Public Const Sun As String = ChrW(&HE706)
-   Public Const Moon As String = ChrW(&HE708)
-   Public Const Settings As String = ChrW(&HE713)
-   Public Const People As String = ChrW(&HE716)
-   Public Const Delete As String = ChrW(&HE74D)
-   Public Const Code As String = ChrW(&HE943)
-   Public Const Personalize As String = ChrW(&HE771)
-   Public Const Color As String = ChrW(&HE790)
-   Public Const Clock As String = ChrW(&HE823)
-   Public Const Shield As String = ChrW(&HEA18)
-End Class
+

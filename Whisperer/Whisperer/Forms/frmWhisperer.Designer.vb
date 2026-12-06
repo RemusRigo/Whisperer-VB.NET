@@ -22,6 +22,7 @@ Partial Class frmWhisperer
    'Do not modify it using the code editor.
    <System.Diagnostics.DebuggerStepThrough()>
    Private Sub InitializeComponent()
+      Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmWhisperer))
       splitContainer = New SplitContainer()
       tvItems = New TreeView()
       txtBoxSearch = New TextBox()
@@ -29,42 +30,44 @@ Partial Class frmWhisperer
       splitContainer.Panel1.SuspendLayout()
       splitContainer.SuspendLayout()
       SuspendLayout()
-      '
+      ' 
       ' splitContainer
-      '
+      ' 
       splitContainer.Dock = DockStyle.Fill
+      splitContainer.FixedPanel = FixedPanel.Panel1
       splitContainer.Location = New Point(0, 0)
       splitContainer.Name = "splitContainer"
-      '
+      ' 
       ' splitContainer.Panel1
-      '
+      ' 
       splitContainer.Panel1.Controls.Add(tvItems)
       splitContainer.Panel1.Controls.Add(txtBoxSearch)
-      splitContainer.Size = New Size(800, 450)
-      splitContainer.SplitterDistance = 235
+      splitContainer.Size = New Size(959, 511)
+      splitContainer.SplitterDistance = 175
       splitContainer.TabIndex = 0
-      '
+      ' 
       ' tvItems
-      '
+      ' 
       tvItems.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
-      tvItems.Location = New Point(3, 29)
+      tvItems.Location = New Point(12, 73)
       tvItems.Name = "tvItems"
-      tvItems.Size = New Size(229, 333)
+      tvItems.Size = New Size(157, 180)
       tvItems.TabIndex = 1
-      '
+      ' 
       ' txtBoxSearch
-      '
-      txtBoxSearch.Location = New Point(3, 3)
+      ' 
+      txtBoxSearch.Location = New Point(13, 44)
       txtBoxSearch.Name = "txtBoxSearch"
-      txtBoxSearch.Size = New Size(229, 23)
+      txtBoxSearch.Size = New Size(159, 23)
       txtBoxSearch.TabIndex = 0
-      '
+      ' 
       ' frmWhisperer
-      '
+      ' 
       AutoScaleDimensions = New SizeF(7F, 15F)
       AutoScaleMode = AutoScaleMode.Font
-      ClientSize = New Size(800, 450)
+      ClientSize = New Size(959, 511)
       Controls.Add(splitContainer)
+      Icon = CType(resources.GetObject("$this.Icon"), Icon)
       Name = "frmWhisperer"
       StartPosition = FormStartPosition.CenterScreen
       Text = "Whisperer"
