@@ -3,7 +3,7 @@ Imports Components
 Imports Users
 Imports Personalization
 Imports SharedInterfaces
-Imports System.Windows.Forms.Design.Behavior
+'Imports System.Windows.Forms.Design.Behavior
 
 Public Class frmWhisperer
 
@@ -443,6 +443,8 @@ Public Class frmWhisperer
 
 #Region "Form life cycle"
    Private Sub frmWhisperer_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+      Me.Icon = LoadIcon("Whisperer.ico")   ' embedded Res\Whisperer2.ico (all sizes)
+
       ' the navigation panel keeps its width (set before resizing, so it doesn't grow with the window)
       splitContainer.FixedPanel = FixedPanel.Panel1
 

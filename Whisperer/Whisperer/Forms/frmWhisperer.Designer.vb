@@ -22,7 +22,6 @@ Partial Class frmWhisperer
    'Do not modify it using the code editor.
    <System.Diagnostics.DebuggerStepThrough()>
    Private Sub InitializeComponent()
-      Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmWhisperer))
       splitContainer = New SplitContainer()
       tvItems = New TreeView()
       txtBoxSearch = New TextBox()
@@ -67,7 +66,6 @@ Partial Class frmWhisperer
       AutoScaleMode = AutoScaleMode.Font
       ClientSize = New Size(959, 511)
       Controls.Add(splitContainer)
-      Icon = CType(resources.GetObject("$this.Icon"), Icon)
       Name = "frmWhisperer"
       StartPosition = FormStartPosition.CenterScreen
       Text = "Whisperer"

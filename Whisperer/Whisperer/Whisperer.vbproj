@@ -19,16 +19,14 @@
       <IntermediateOutputPath>obj\$(Configuration)\$(TfmName) $(Platform)\</IntermediateOutputPath>
    </PropertyGroup>
 
-   <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
-      <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
-   </ItemGroup>
-
    <PropertyGroup Condition="'$(Platform)' == 'x86' Or '$(Platform)' == 'x64'">
       <PlatformTarget>$(Platform)</PlatformTarget>
    </PropertyGroup>
 
    <ItemGroup>
      <Content Include="Res\Whisperer2.ico" />
+     <!-- window icon: embedded as a plain file (no resx serialization), loaded with ResourceLoader.LoadIcon -->
+     <EmbeddedResource Include="Res\Whisperer2.ico" LogicalName="Whisperer.ico" />
    </ItemGroup>
 
    <ItemGroup>
