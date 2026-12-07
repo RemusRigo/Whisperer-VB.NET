@@ -15,6 +15,10 @@ Public Class frmWhisperer
       Me.Text = text
    End Sub
 
+   Public Sub ApplyTheme(c As Control) Implements IMainForm.ApplyTheme
+      Theme.ApplyTo(c)
+   End Sub
+
 #End Region
 
 #Region "Navigation & Search"
@@ -26,6 +30,7 @@ Public Class frmWhisperer
    ' Path, AdminOnly, Keywords, Glyph, CreateForm
    Private ReadOnly navItems As (Path As String, AdminOnly As Boolean, Keywords As String, Glyph As String, CreateForm As Func(Of Form))() = {
       ("Users", False, "accounts", Glyphs.People, Nothing),
+      ("Users\Shell Folders", False, "Desktop,Documents,Pictures,Downloads", Glyphs.Folder, Function() New frmUserShellFolders()),
       ("Users\Remove local user profiles", True, "delete,cleanup,accounts", Glyphs.People, Function() New frmRemoveLocalUserProfiles()),
       ("Personalization", False, "customization", Glyphs.Personalize, Nothing),
       ("Personalization\Themes", False, "theme,customization,dark mode,light mode,colors", Glyphs.Color, Function() New frmTheme),

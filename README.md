@@ -3,14 +3,14 @@ Whisperer: a Windows customization/tweak tool
 
 
 
-## Author
+## 👤 Author
 
 * [@remusrigo](https://github.com/RemusRigo)
 * [@remusrigo](https://sourceforge.net/u/remusrigo/profile)
 
 
 
-## Features
+## ✨ Features
 
 * Users:
   * Remove local user profiles (req admin privileges)
@@ -21,28 +21,33 @@ Whisperer: a Windows customization/tweak tool
 
 
 
-## User's Guide
+## ⚙️ User's Guide
 
 See the [User's Guide](Users%20Guide.md) for downloads, runtimes, installation and usage.
 
 
 
-## Statistics
+## 🛠️ Statistics
 
 ![Lang](https://img.shields.io/badge/Language-VB.NET-blue)
 <br>
 ![API](https://img.shields.io/badge/API-Registry-lightblue)
 <br>
+![Runtime](https://img.shields.io/badge/Runtime-.NET%204.8-lightblue)
+![Runtime](https://img.shields.io/badge/Runtime-.NET%208.0-lightblue)
+![Runtime](https://img.shields.io/badge/Runtime-.NET%2010.0-lightblue)
+<br>
 ![IDE](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
 <br>
-![status](https://img.shields.io/badge/status-in%20progress-orange) 
+![status](https://img.shields.io/badge/status-in%20progress-orange)
 <br>
 ![Downloads](https://img.shields.io/github/downloads/RemusRigo/Whisperer-VB.NET/total)
 
 
 
-## Roadmap
+## 🗺️ Roadmap
 
+* 2026-12-07: Add: User Shell Folders
 * 2026-12-06: Add: new icon
 * 2026-12-04: Add: Implement keywords in display items/options; some options require admin privileges to be shown
 * 2026-12-03: Add: Search for items

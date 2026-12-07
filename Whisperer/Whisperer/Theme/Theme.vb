@@ -288,7 +288,9 @@ Public Module Theme
       Dim p As Palette = _current
       If TypeOf c Is IThemedControl Then Return
 
-      If TypeOf c Is TextBoxBase OrElse TypeOf c Is ListControl OrElse TypeOf c Is ListView OrElse
+      If TypeOf c Is TextBox AndAlso Not DirectCast(c, TextBox).Multiline Then
+         SkinTextBox(DirectCast(c, TextBox), p)
+      ElseIf TypeOf c Is TextBoxBase OrElse TypeOf c Is ListControl OrElse TypeOf c Is ListView OrElse
          TypeOf c Is TreeView OrElse TypeOf c Is DataGridView OrElse TypeOf c Is NumericUpDown Then
          c.BackColor = p.Surface
          c.ForeColor = p.Text
@@ -311,6 +313,65 @@ Public Module Theme
 
       For Each child As Control In c.Controls
          ApplyTo(child)
+      Next
+   End Sub
+
+   '-----------------------------------------------------------------------------------------------
+   ' Single-line TextBox skin (as the search box): borderless, Input background, inside a rounded
+   ' field drawn by the parent; the outline turns Accent while the box has focus.
+   ' The field is the TextBox bounds grown by FieldPadX / FieldPadY: modules leave that much room.
+
+   Public Const FieldPadX As Integer = 6
+   Public Const FieldPadY As Integer = 4
+   Private Const FieldRadius As Single = 6
+
+   Private ReadOnly skinnedBoxes As New HashSet(Of TextBox)
+   Private ReadOnly skinnedParents As New HashSet(Of Control)
+
+   Private Sub SkinTextBox(tb As TextBox, p As Palette)
+      tb.BorderStyle = BorderStyle.None
+      tb.BackColor = p.Input
+      tb.ForeColor = p.Text
+
+      If skinnedBoxes.Add(tb) Then
+         ' the field is drawn outside the box, so the parent repaints when the box moves or changes
+         AddHandler tb.GotFocus, AddressOf SkinnedBox_Changed
+         AddHandler tb.LostFocus, AddressOf SkinnedBox_Changed
+         AddHandler tb.LocationChanged, AddressOf SkinnedBox_Changed
+         AddHandler tb.SizeChanged, AddressOf SkinnedBox_Changed
+         AddHandler tb.VisibleChanged, AddressOf SkinnedBox_Changed
+         AddHandler tb.Disposed, Sub() skinnedBoxes.Remove(tb)
+      End If
+
+      Dim parent = tb.Parent
+      If parent IsNot Nothing Then
+         If skinnedParents.Add(parent) Then
+            AddHandler parent.Paint, AddressOf SkinnedParent_Paint
+            AddHandler parent.Disposed, Sub() skinnedParents.Remove(parent)
+         End If
+         parent.Invalidate()
+      End If
+   End Sub
+
+   Private Sub SkinnedBox_Changed(sender As Object, e As EventArgs)
+      DirectCast(sender, Control).Parent?.Invalidate()
+   End Sub
+
+   Private Sub SkinnedParent_Paint(sender As Object, e As PaintEventArgs)
+      Dim p As Palette = _current
+      Dim g = e.Graphics
+      g.SmoothingMode = SmoothingMode.AntiAlias
+
+      For Each c As Control In DirectCast(sender, Control).Controls
+         Dim tb = TryCast(c, TextBox)
+         If tb Is Nothing OrElse Not tb.Visible OrElse Not skinnedBoxes.Contains(tb) Then Continue For
+
+         Dim field As New RectangleF(tb.Left - FieldPadX, tb.Top - FieldPadY, tb.Width + 2 * FieldPadX - 1, tb.Height + 2 * FieldPadY - 1)
+         If Not e.ClipRectangle.IntersectsWith(Rectangle.Ceiling(field)) Then Continue For
+
+         FillRounded(g, p.Input, field, FieldRadius)
+         Dim focused = tb.Focused
+         DrawRounded(g, If(focused, p.Accent, p.Border), field, FieldRadius, If(focused, 1.5F, 1.0F))
       Next
    End Sub
 
