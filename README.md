@@ -65,3 +65,4 @@ See the [User's Guide](Users%20Guide.md) for downloads, runtimes, installation a
 * 2026-01-23: Upd: organize Registry functions into Module
 * 2025-11-21: Add: Taskbar: SearchBox settings in TaskBar
 * 2025-11-21: Project started
+* 2007-06-20: Project started in Delphi (by found sources)
